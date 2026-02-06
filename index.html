@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Coin Mining</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #0099cc;
+            --dark: #0a0e27;
+            --darker: #050817;
+            --card: #111936;
+            --text: #ffffff;
+            --text-muted: #8892b0;
+            --success: #00ff88;
+        }
+
+        body {
+            background: var(--darker);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Login Page */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .login-box p {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            background: var(--dark);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            border: none;
+            border-radius: 10px;
+            color: var(--dark);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-muted);
+        }
+
+        .toggle-form a {
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Main App */
+        .app {
+            display: none;
+        }
+
+        nav {
+            background: var(--card);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--primary);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .balance {
+            background: rgba(0,212,255,0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin: 30px 0 20px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--primary);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .return {
+            color: var(--success);
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .duration {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            color: var(--dark);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .wallet {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid var(--primary);
+        }
+
+        .wallet h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .address {
+            background: var(--dark);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            word-break: break-all;
+            margin: 10px 0;
+            border: 1px solid var(--primary);
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            width: auto;
+        }
+
+        .withdraw-form {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            background: var(--dark);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            color: var(--text);
+        }
+
+        .referral-box {
+            background: var(--card);
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .referral-code {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin: 15px 0;
+            word-break: break-all;
+        }
+
+        .airdrop-box {
+            background: var(--card);
+            border: 2px solid var(--success);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .countdown-item {
+            background: var(--dark);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .countdown-value {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .countdown-label {
+            color: var(--text-muted);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--card);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--success);
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>AS COIN</h1>
+            <p>Future of Crypto Mining</p>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+
+            <form id="registerForm" onsubmit="handleRegister(event)" style="display:none;">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Create password" required>
+                </div>
+                <div class="form-group">
+                    <label>Referral Code (Optional)</label>
+                    <input type="text" id="regRef" placeholder="Enter code">
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+
+            <div class="toggle-form">
+                <span id="toggleText">Don't have account? <a onclick="toggleForm()">Register</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="mainApp" class="app">
+        <nav>
+            <div class="logo">⛏️ AS COIN</div>
+            <div class="nav-links">
+                <a onclick="showPage('dashboard')" class="nav-link active">Dashboard</a>
+                <a onclick="showPage('mining')">Mining</a>
+                <a onclick="showPage('investment')">Investment</a>
+                <a onclick="showPage('airdrop')">Airdrop</a>
+                <a onclick="showPage('wallet')">Wallet</a>
+            </div>
+            <div style="display:flex;gap:15px;align-items:center;">
+                <div class="balance" id="userBalance">$0.00</div>
+                <button onclick="logout()" style="width:auto;padding:8px 15px;">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- DASHBOARD -->
+            <div id="dashboard" class="page active">
+                <div class="grid">
+                    <div class="card">
+                        <h3>💰 Balance</h3>
+                        <div class="price" id="dashBalance">$0.00</div>
+                    </div>
+                    <div class="card">
+                        <h3>⛏️ Mining Plans</h3>
+                        <div class="price" id="dashMining">0</div>
+                    </div>
+                    <div class="card">
+                        <h3>📊 Invested</h3>
+                        <div class="price" id="dashInvested">$0.00</div>
+                    </div>
+                    <div class="card">
+                        <h3>👥 Referral</h3>
+                        <div class="price" id="dashRef">$0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MINING -->
+            <div id="mining" class="page">
+                <div class="section-title">Mining Machines - 20 Days</div>
+                <div class="grid">
+                    <div class="card">
+                        <h3>FAST</h3>
+                        <div class="price">$10</div>
+                        <div class="duration">20 Days</div>
+                        <div class="return">Return: $1.00</div>
+                        <button onclick="buyPlan('FAST',10)">Buy</button>
+                    </div>
+                    <div class="card">
+                        <h3>SECOND</h3>
+                        <div class="price">$20</div>
+                        <div class="duration">20 Days</div>
+                        <div class="return">Return: $2.10</div>
+                        <button onclick="buyPlan('SECOND',20)">Buy</button>
+                    </div>
+                    <div class="card">
+                        <h3>TRIED</h3>
+                        <div class="price">$40</div>
+                        <div class="duration">20 Days</div>
+                        <div class="return">Return: $4.30</div>
+                        <button onclick="buyPlan('TRIED',40)">Buy</button>
+                    </div>
+                    <div class="card">
+                        <h3>FIVET</h3>
+                        <div class="price">$100</div>
+                        <div class="duration">20 Days</div>
+                        <div class="return">Return: $12.00</div>
+                        <button onclick="buyPlan('FIVET',100)">Buy</button>
+                    </div>
+                    <div class="card">
+                        <h3>SIX</h3>
+                        <div class="price">$150</div>
+                        <div class="duration">25 Days</div>
+                        <div class="return">Return: $16.00</div>
+                        <button onclick="buyPlan('SIX',150)">Buy</button>
+                    </div>
+                    <div class="card">
+                        <h3>SAVENT</h3>
+                        <div class="price">$200</div>
+                        <div class="duration">20 Days</div>
+                        <div class="return">Return: $22.00</div>
+                        <button onclick="buyPlan('SAVENT',200)">Buy</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INVESTMENT -->
+            <div id="investment" class="page">
+                <div class="section-title">Investment Plans - 365 Days</div>
+                <div class="grid">
+                    <div class="card">
+                        <h3>FAST</h3>
+                        <div class="price">$5</div>
+                        <div class="duration">365 Days</div>
+                        <div class="return">Daily: $0.50</div>
+                        <button onclick="investPlan('FAST',5)">Invest</button>
+                    </div>
+                    <div class="card">
+                        <h3>SECOND</h3>
+                        <div class="price">$20</div>
+                        <div class="duration">365 Days</div>
+                        <div class="return">Daily: $1.00</div>
+                        <button onclick="investPlan('SECOND',20)">Invest</button>
+                    </div>
+                    <div class="card">
+                        <h3>TRIED</h3>
+                        <div class="price">$40</div>
+                        <div class="duration">365 Days</div>
+                        <div class="return">Daily: $2.00</div>
+                        <button onclick="investPlan('TRIED',40)">Invest</button>
+                    </div>
+                    <div class="card">
+                        <h3>FIVET</h3>
+                        <div class="price">$100</div>
+                        <div class="duration">365 Days</div>
+                        <div class="return">Daily: $3.00</div>
+                        <button onclick="investPlan('FIVET',100)">Invest</button>
+                    </div>
+                    <div class="card">
+                        <h3>SIX</h3>
+                        <div class="price">$150</div>
+                        <div class="duration">365 Days</div>
+                        <div class="return">Daily: $4.00</div>
+                        <button onclick="investPlan('SIX',150)">Invest</button>
+                    </div>
+                    <div class="card">
+                        <h3>SAVENT</h3>
+                        <div class="price">$200</div>
+                        <div class="duration">365 Days</div>
+                        <div class="return">Daily: $5.00</div>
+                        <button onclick="investPlan('SAVENT',200)">Invest</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AIRDROP -->
+            <div id="airdrop" class="page">
+                <div class="airdrop-box">
+                    <h2 style="color:var(--success);margin-bottom:20px;">🎁 Daily Airdrop</h2>
+                    <p style="color:var(--text-muted);margin-bottom:30px;">Claim 80 AS Coins every 24 hours</p>
+                    
+                    <div class="countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="hours">00</div>
+                            <div class="countdown-label">Hours</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="minutes">00</div>
+                            <div class="countdown-label">Minutes</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="seconds">00</div>
+                            <div class="countdown-label">Seconds</div>
+                        </div>
+                    </div>
+
+                    <button onclick="claimAirdrop()" id="claimBtn" style="max-width:300px;">Claim 80 AS Coins</button>
+                    <p style="margin-top:20px;color:var(--text-muted);">Next: <span id="nextClaim">00:00:00</span></p>
+                </div>
+            </div>
+
+            <!-- WALLET -->
+            <div id="wallet" class="page">
+                <div class="section-title">Deposit Addresses</div>
+                
+                <div class="wallet">
+                    <h3>₿ Bitcoin (BTC)</h3>
+                    <div class="address">
+                        bc1q0d5j072fduvxwv5a07sxmzxrqsv60p0cwt4j28
+                        <button class="copy-btn" onclick="copy('bc1q0d5j072fduvxwv5a07sxmzxrqsv60p0cwt4j28')">Copy</button>
+                    </div>
+                </div>
+
+                <div class="wallet">
+                    <h3>Ð Dogecoin (DOGE)</h3>
+                    <div class="address">
+                        DHFDumA3bA5DSdXL2cX16keMxy755AAQis
+                        <button class="copy-btn" onclick="copy('DHFDumA3bA5DSdXL2cX16keMxy755AAQis')">Copy</button>
+                    </div>
+                </div>
+
+                <div class="wallet">
+                    <h3>Ł Litecoin (LTC)</h3>
+                    <div class="address">
+                        ltc1qlj7exm26mlcg48m6jyj2wjjz74shq89mg2rr8p
+                        <button class="copy-btn" onclick="copy('ltc1qlj7exm26mlcg48m6jyj2wjjz74shq89mg2rr8p')">Copy</button>
+                    </div>
+                </div>
+
+                <div class="wallet">
+                    <h3>₮ USDT BEP20</h3>
+                    <div class="address">
+                        0x735cd684E7cCD69300Bb591c5f8aECdecc08bd24
+                        <button class="copy-btn" onclick="copy('0x735cd684E7cCD69300Bb591c5f8aECdecc08bd24')">Copy</button>
+                    </div>
+                </div>
+
+                <div class="wallet">
+                    <h3>₮ USDT TRC20</h3>
+                    <div class="address">
+                        TFmNs1DqGNXy1JTa3LTnBPMf2GQsQQZfZr
+                        <button class="copy-btn" onclick="copy('TFmNs1DqGNXy1JTa3LTnBPMf2GQsQQZfZr')">Copy</button>
+                    </div>
+                </div>
+
+      
